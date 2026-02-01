@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Fun 💘</title>
+<style>
+/* Pink background */
+body {
+  font-family: 'Comic Sans MS', sans-serif;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-color: #ffc0cb; /* soft pink */
+}
+
+/* Floating hearts */
+.hearts-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: red;
+  transform: rotate(-45deg);
+  animation: floatHeart linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: red;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -15px;
+  left: 0;
+}
+
+.heart::after {
+  left: 15px;
+  top: 0;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Container content */
+.container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.container h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 2px 2px #ff0000;
+}
+
+/* Buttons */
+button {
+  padding: 15px 30px;
+  font-size: 1.5em;
+  margin: 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#yes {
+  background-color: #ff69b4;
+  color: white;
+}
+
+#no {
+  background-color: #ff4500;
+  color: white;
+  position: absolute;
+}
+
+#messages {
+  margin-top: 20px;
+  font-size: 1.5em;
+  color: #fff;
+  min-height: 40px;
+}
+</style>
+</head>
+<body>
+<div class="hearts-container"></div>
+
+<div class="container">
+<h1>Do you love me? 💖</h1>
+<div class="buttons">
+<button id="yes">Yes 😍</button>
+<button id="no">No 😡</button>
+</div>
+<div id="messages"></div>
+</div>
+
+<script>
+// YES message
+const yesMessages = ["I love u baby ❤️"];
+
+// NO messages
+const noMessages = [
+  "Are u sure bae? 🥰",
+  "U sure 😔😔😔😔",
+  "Cmon pleej 🥺",
+  "You know u love me 👅😔👅",
+  "Don't leave me hanging 😢",
+  "Say yes, I dare you 😏",
+  "No? Really? 😭",
+  "I can't take this NO 😣"
+];
+
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const messagesDiv = document.getElementById('messages');
+
+let noEnabled = true; // flag to stop NO after YES
+
+// YES button click
+yesBtn.addEventListener('click', () => {
+  messagesDiv.textContent = yesMessages[0];
+  noEnabled = false;
+  noBtn.style.transform = "translate(0,0)";
+});
+
+// NO button hover
+noBtn.addEventListener('mouseenter', () => {
+  if (!noEnabled) return;
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random()*360}deg)`;
+  const msg = noMessages[Math.floor(Math.random() * noMessages.length)];
+  messagesDiv.textContent = msg;
+});
+
+// NO button click
+noBtn.addEventListener('click', () => {
+  if (!noEnabled) return;
+  const msg = noMessages[Math.floor(Math.random() * noMessages.length)];
+  messagesDiv.textContent = msg;
+});
+
+// Floating hearts
+const heartsContainer = document.querySelector('.hearts-container');
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+  heartsContainer.appendChild(heart);
+  setTimeout(() => { heart.remove(); }, 6000);
+}
+setInterval(createHeart, 300);
+</script>
+</body>
+</html>
